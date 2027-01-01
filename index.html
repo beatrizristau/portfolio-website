@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=blue-palette-16">
-  <script src="script.js?v=contact-dialog-14" defer></script>
+  <link rel="stylesheet" href="styles.css?v=grind-23">
+  <script src="script.js?v=grind-17" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -135,6 +135,108 @@
           <ul class="project-tags" aria-label="Employee Management technologies"><li>React</li><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>JWT</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>Vite</li><li>Axios</li></ul>
           <a class="project-link" href="https://github.com/beatrizristau/employee-management" target="_blank" rel="noopener noreferrer" aria-label="View Employee Management repository on GitHub"><span class="project-link-label">View repository</span><span class="project-link-icons" aria-hidden="true"><span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.82c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></span><span class="project-icon project-arrow">↗</span></span></a>
         </article>
+        <article class="project-card grind-card" aria-labelledby="grind-title">
+          <div class="project-meta">
+            <span class="project-number"><span class="project-index">03</span> // <time datetime="2026">2026</time> · In progress</span>
+            <span class="project-category">Mobile development</span>
+          </div>
+          <div class="grind-intro">
+            <div>
+              <h3 id="grind-title">Grind</h3>
+              <p class="project-subtitle">Health and fitness for iPhone</p>
+              <p class="project-description">I’m building Grind to see how my daily habits change over time. One dashboard brings together workouts, sleep, heart rate and body composition.</p>
+              <ul class="project-tags" aria-label="Grind project details"><li>iOS</li><li>Private project</li></ul>
+            </div>
+            <div class="grind-preview" aria-hidden="true">
+              <img src="assets/grind/overview.png" alt="" loading="lazy">
+              <img src="assets/grind/sleep.png" alt="" loading="lazy">
+            </div>
+          </div>
+          <button class="project-link grind-trigger" id="grindTrigger" type="button" aria-haspopup="dialog" aria-controls="grindDialog" hidden>
+            <span>View screenshots &amp; details</span>
+            <span class="project-icon" aria-hidden="true"></span>
+          </button>
+          <details class="grind-details">
+            <summary class="project-link">
+              <span class="grind-show">View screenshots &amp; details</span>
+              <span class="grind-hide">Hide screenshots &amp; details</span>
+              <span class="project-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="grind-content" id="grindContent">
+              <div class="grind-overview">
+                <section class="grind-story" aria-labelledby="grindWhyTitle">
+                  <h4 class="grind-label" id="grindWhyTitle">Why I built Grind</h4>
+                  <p class="project-description" id="grindWhy">I currently use an Apple Watch, a WHOOP band, and I own a smart scale that tracks over 50 body metrics. Each has its own app. To review a week of workouts, sleep, and weigh-ins, I have to switch between apps and line up the dates myself.</p>
+                </section>
+                <section aria-labelledby="grindDashboardTitle">
+                  <h4 class="grind-label" id="grindDashboardTitle">One dashboard for all three</h4>
+                  <p class="project-description">I started building Grind to bring those sources into one dashboard. I can check today’s steps, then compare activity across months or look at how sleep, workouts, and body composition change over time.</p>
+                </section>
+                <section aria-labelledby="grindAiTitle">
+                  <h4 class="grind-label" id="grindAiTitle">What’s next for Grind</h4>
+                  <p class="project-description">I plan to add an AI assistant so I can ask questions about my own data. I’d like to ask, “How did I sleep on workout days compared with rest days this month?” and see the dates and measurements behind the answer.</p>
+                </section>
+              </div>
+              <div class="grind-gallery-header">
+                <h4 class="grind-label" id="grindGalleryTitle">iPhone screenshots</h4>
+                <div class="grind-controls" hidden>
+                  <button class="project-icon" type="button" aria-label="Previous screenshot" aria-controls="grind-gallery">←</button>
+                  <button class="project-icon" type="button" aria-label="Next screenshot" aria-controls="grind-gallery">→</button>
+                </div>
+              </div>
+              <div class="grind-gallery" id="grind-gallery" tabindex="0" role="region" aria-labelledby="grindGalleryTitle">
+                <figure>
+                  <a href="assets/grind/overview.png" target="_blank" rel="noopener" aria-label="Open full-size overview screenshot in a new tab">
+                    <img src="assets/grind/overview.png" width="1320" height="2868" loading="lazy" alt="Daily steps, weekly trend and health highlights">
+                  </a>
+                  <figcaption>Overview</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/grind/activity.png" target="_blank" rel="noopener" aria-label="Open full-size activity screenshot in a new tab">
+                    <img src="assets/grind/activity.png" width="1320" height="2868" loading="lazy" alt="30-day activity totals and daily step counts">
+                  </a>
+                  <figcaption>Activity</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/grind/heart.png" target="_blank" rel="noopener" aria-label="Open full-size heart screenshot in a new tab">
+                    <img src="assets/grind/heart.png" width="1320" height="2868" loading="lazy" alt="Resting heart rate, blood oxygen and pulse curve">
+                  </a>
+                  <figcaption>Heart</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/grind/sleep.png" target="_blank" rel="noopener" aria-label="Open full-size sleep screenshot in a new tab">
+                    <img src="assets/grind/sleep.png" width="1320" height="2868" loading="lazy" alt="Sleep duration and breakdown by stage">
+                  </a>
+                  <figcaption>Sleep</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/grind/workouts.png" target="_blank" rel="noopener" aria-label="Open full-size workouts screenshot in a new tab">
+                    <img src="assets/grind/workouts.png" width="1320" height="2868" loading="lazy" alt="Workout history with activity filters and session totals">
+                  </a>
+                  <figcaption>Workouts</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/grind/body.png" target="_blank" rel="noopener" aria-label="Open full-size body composition screenshot in a new tab">
+                    <img src="assets/grind/body.png" width="1320" height="2868" loading="lazy" alt="Weight, BMI, muscle mass and body fat measurements">
+                  </a>
+                  <figcaption>Body composition</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/grind/body-fat.png" target="_blank" rel="noopener" aria-label="Open full-size body fat screenshot in a new tab">
+                    <img src="assets/grind/body-fat.png" width="1320" height="2868" loading="lazy" alt="Body fat trend and distribution across five body regions">
+                  </a>
+                  <figcaption>Body fat</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/grind/body-muscle.png" target="_blank" rel="noopener" aria-label="Open full-size muscle mass screenshot in a new tab">
+                    <img src="assets/grind/body-muscle.png" width="1320" height="2868" loading="lazy" alt="Muscle distribution across the arms, legs and torso">
+                  </a>
+                  <figcaption>Muscle mass</figcaption>
+                </figure>
+              </div>
+            </div>
+          </details>
+        </article>
       </div>
     </section>
 
@@ -211,6 +313,14 @@
       <button class="dialog-copy" id="copyContactEmail" type="button" aria-label="Copy email address">Copy</button>
     </div>
     <p class="dialog-copy-status" id="emailCopyStatus" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <dialog class="grind-dialog" id="grindDialog" aria-labelledby="grindDialogTitle" aria-describedby="grindWhy">
+    <button class="dialog-close" id="closeGrindDialog" type="button" aria-label="Close Grind dialog" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <p class="dialog-eyebrow">Mobile development · In progress</p>
+    <h2 id="grindDialogTitle">Grind</h2>
   </dialog>
 
   <!-- FOOTER -->

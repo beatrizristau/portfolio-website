@@ -160,6 +160,26 @@ projectSort.addEventListener('click', () => {
 sortProjects();
 document.getElementById('projectSortControl').hidden = false;
 
+const gallery = document.getElementById('grind-gallery');
+const galleryControls = document.querySelector('.grind-controls');
+const [previousScreen, nextScreen] = galleryControls.querySelectorAll('button');
+
+function moveGallery(direction) {
+  const [first, second] = gallery.children;
+  gallery.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft) });
+}
+
+function updateGalleryControls() {
+  previousScreen.disabled = gallery.scrollLeft <= 1;
+  nextScreen.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
+}
+
+previousScreen.addEventListener('click', () => moveGallery(-1));
+nextScreen.addEventListener('click', () => moveGallery(1));
+gallery.addEventListener('scroll', updateGalleryControls);
+new ResizeObserver(updateGalleryControls).observe(gallery);
+galleryControls.hidden = false;
+
 /* Turn the secondary project icon into a share action instead of another repository link. */
 document.querySelectorAll('.project-arrow').forEach(shareButton => {
   const projectLink = shareButton.closest('.project-link');
@@ -190,6 +210,51 @@ document.querySelectorAll('.project-arrow').forEach(shareButton => {
   });
 });
 
+// Close only when both ends of a pointer click are outside the dialog card.
+function outsideDialogCard(dialog, event) {
+  const bounds = dialog.getBoundingClientRect();
+  return event.clientX < bounds.left || event.clientX > bounds.right ||
+    event.clientY < bounds.top || event.clientY > bounds.bottom;
+}
+
+function bindDialogBackdropClose(dialog) {
+  let backdropPressed = false;
+  dialog.addEventListener('pointerdown', event => {
+    backdropPressed = event.target === dialog && outsideDialogCard(dialog, event);
+  });
+  dialog.addEventListener('click', event => {
+    if (backdropPressed && event.target === dialog && outsideDialogCard(dialog, event)) dialog.close();
+    backdropPressed = false;
+  });
+}
+
+/* Grind modal dialog, keeping the inline details disclosure as a no-JavaScript fallback. */
+const grindTrigger = document.getElementById('grindTrigger');
+const grindDetails = document.querySelector('.grind-details');
+const grindContent = document.getElementById('grindContent');
+const grindDialog = document.getElementById('grindDialog');
+
+if (typeof grindDialog.showModal === 'function') {
+  grindDialog.append(grindContent);
+  grindDetails.hidden = true;
+  grindTrigger.hidden = false;
+  grindTrigger.addEventListener('click', () => {
+    grindDialog.showModal();
+    document.documentElement.classList.add('grind-dialog-open');
+    gallery.style.scrollBehavior = 'auto';
+    gallery.scrollLeft = 0;
+    gallery.style.scrollBehavior = '';
+    updateGalleryControls();
+  });
+}
+
+document.getElementById('closeGrindDialog').addEventListener('click', () => grindDialog.close());
+grindDialog.addEventListener('close', () => {
+  document.documentElement.classList.remove('grind-dialog-open');
+  grindTrigger.focus({ preventScroll: true });
+});
+bindDialogBackdropClose(grindDialog);
+
 /* Direct contact modal, with the contact section as a no-JavaScript fallback. */
 const talkTrigger = document.getElementById('talkTrigger');
 const emailContactTrigger = document.getElementById('emailContactTrigger');
@@ -217,21 +282,7 @@ contactDialog.addEventListener('close', () => {
   document.documentElement.classList.remove('contact-dialog-open');
   talkTrigger.focus({ preventScroll: true });
 });
-
-// Close only when both ends of a pointer click are outside the card.
-function outsideContactCard(event) {
-  const bounds = contactDialog.getBoundingClientRect();
-  return event.clientX < bounds.left || event.clientX > bounds.right ||
-    event.clientY < bounds.top || event.clientY > bounds.bottom;
-}
-let contactBackdropPressed = false;
-contactDialog.addEventListener('pointerdown', event => {
-  contactBackdropPressed = event.target === contactDialog && outsideContactCard(event);
-});
-contactDialog.addEventListener('click', event => {
-  if (contactBackdropPressed && event.target === contactDialog && outsideContactCard(event)) contactDialog.close();
-  contactBackdropPressed = false;
-});
+bindDialogBackdropClose(contactDialog);
 
 copyContactEmail.addEventListener('click', async () => {
   copyContactEmail.disabled = true;

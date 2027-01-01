@@ -126,6 +126,38 @@ h2 em { color: var(--accent); font: 600 1.12em/1 var(--script); letter-spacing: 
 .project-arrow { cursor: pointer; }
 .project-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .project-icon:hover, .project-icon:focus-visible { background: rgb(255 255 255 / 20%); }
+
+.grind-card { grid-column: 1 / -1; }
+.grind-intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; }
+.grind-intro .project-description { max-width: 60ch; }
+.grind-preview { position: relative; overflow: hidden; mask-image: linear-gradient(black 75%, transparent); }
+.grind-preview img { position: absolute; width: min(53%, 220px); left: 3%; top: 6px; border: 1px solid #485268; border-radius: 13% / 6%; transform: rotate(-6deg); transform-origin: top right; }
+.grind-preview img + img { left: 48%; top: 32px; transform: rotate(7deg); transform-origin: top left; }
+.grind-trigger { width: 100%; border: 0; border-top: 1px solid var(--line); background: transparent; cursor: pointer; color: var(--accent); text-align: right; }
+.grind-details summary { list-style: none; cursor: pointer; color: var(--accent); }
+.grind-details summary::-webkit-details-marker { display: none; }
+.grind-trigger:hover .project-icon, .grind-details summary:hover .project-icon { background: rgb(255 255 255 / 20%); }
+.grind-trigger .project-icon::before, .grind-details summary .project-icon::before { content: '+'; font-size: 20px; }
+.grind-details[open] summary .project-icon::before { content: '−'; }
+.grind-details:not([open]) .grind-hide, .grind-details[open] .grind-show { display: none; }
+.grind-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; margin: 32px 0 40px; }
+.grind-story { grid-column: 1 / -1; padding-left: 20px; border-left: 2px solid var(--accent); }
+.grind-label { margin: 0 0 10px; color: var(--accent); font: 600 11px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.grind-overview .project-description { margin: 0; max-width: 66ch; line-height: 1.8; }
+.grind-gallery-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 32px; border-top: 1px solid var(--line); margin-bottom: 24px; }
+.grind-gallery-header .grind-label { margin: 0; }
+.grind-controls { display: flex; flex: 0 0 auto; gap: 12px; }
+.grind-controls button { color: var(--ink); width: 44px; height: 44px; }
+.grind-controls button:disabled { cursor: default; }
+.grind-gallery { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 22px; scrollbar-width: thin; scrollbar-color: rgb(96 165 250 / 55%) transparent; }
+.grind-gallery figure { flex: 0 0 min(260px, 82%); scroll-snap-align: start; }
+.grind-gallery a { display: block; border-radius: 12% / 5.5%; }
+.grind-gallery a:focus-visible { outline-offset: -3px; }
+.grind-gallery img { width: 100%; height: auto; border-radius: inherit; border: 1px solid var(--line); }
+.grind-gallery figcaption { text-align: center; margin-top: 14px; color: rgb(255 255 255 / 85%); font: 500 13px/1.5 var(--mono); }
+@media (prefers-reduced-motion: no-preference) {
+  .grind-gallery { scroll-behavior: smooth; }
+}
 .experience-heading { padding-bottom: 32px; border-bottom: 1px solid var(--line); margin-bottom: 48px; }
 .experience-heading > p { max-width: 350px; }
 .experience-list { position: relative; display: grid; gap: 30px; padding-left: 44px; }
@@ -179,17 +211,22 @@ h2 em { color: var(--accent); font: 600 1.12em/1 var(--script); letter-spacing: 
 .site-footer { min-height: 102px; display: flex; justify-content: space-between; align-items: center; gap: 24px; color: rgb(255 255 255 / 80%); font: 12px/1.7 var(--mono); }
 .site-footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
-/* Native modal dialog keeps keyboard focus within the contact card. */
-html.contact-dialog-open { overflow: hidden; }
-.contact-dialog { position: fixed; margin: auto; width: min(500px, calc(100% - 32px)); max-height: calc(100svh - 32px); padding: 36px; overflow-y: auto; border: 1px solid var(--line); border-radius: 25px; background: var(--bg); color: var(--ink); box-shadow: 0 24px 80px rgb(0 0 0 / 35%); }
-.contact-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+/* Native modal dialogs keep keyboard focus within the open card. */
+html.contact-dialog-open, html.grind-dialog-open { overflow: hidden; }
+.contact-dialog, .grind-dialog { position: fixed; margin: auto; width: min(500px, calc(100% - 32px)); max-height: calc(100svh - 32px); padding: 36px; overflow-y: auto; border: 1px solid var(--line); border-radius: 25px; background: var(--bg); color: var(--ink); box-shadow: 0 24px 80px rgb(0 0 0 / 35%); }
+.contact-dialog::backdrop, .grind-dialog::backdrop { background: rgb(0 0 0 / 65%); }
 .dialog-close { position: absolute; top: 20px; right: 20px; display: grid; place-items: center; width: 44px; height: 44px; padding: 11px; border: 1px solid transparent; border-radius: 50%; background: rgb(255 255 255 / 10%); color: white; }
 .dialog-close:hover { background: rgb(255 255 255 / 20%); }
 .dialog-close svg, .dialog-email-icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .dialog-close svg { width: 20px; height: 20px; }
 .dialog-eyebrow { margin-bottom: 7px; padding-right: 40px; font-size: 11px; font-weight: 600; line-height: 1.6; letter-spacing: .09em; text-transform: uppercase; }
-.contact-dialog h2 { color: var(--accent); font: 700 52px/1.15 var(--script); letter-spacing: -.02em; }
+.contact-dialog h2, .grind-dialog h2 { color: var(--accent); font: 700 52px/1.15 var(--script); letter-spacing: -.02em; }
 .dialog-description { margin: 18px 0 26px; color: rgb(255 255 255 / 90%); font-size: 15px; font-weight: 500; line-height: 1.7; }
+.grind-dialog { width: min(1040px, calc(100% - 48px)); max-height: calc(100svh - 48px); padding: 44px 48px; color-scheme: dark; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 22%) transparent; }
+.grind-dialog .dialog-close { top: 28px; right: 28px; }
+.grind-dialog .dialog-eyebrow { margin-bottom: 10px; }
+.grind-dialog h2 { font-size: 56px; }
+.grind-dialog .grind-overview .project-description { font-size: 15px; font-weight: 500; line-height: 1.8; color: rgb(255 255 255 / 88%); }
 .dialog-email-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 17px; background: var(--glass); }
 .dialog-email-icon { width: 20px; height: 20px; color: var(--accent); }
 .dialog-email { font: 500 13px/1.6 var(--mono); overflow-wrap: anywhere; user-select: all; }
@@ -199,9 +236,11 @@ html.contact-dialog-open { overflow: hidden; }
 .dialog-copy-status { margin-top: 14px; font-size: 12px; line-height: 1.6; }
 .dialog-copy-status:empty { display: none; }
 @media (max-width: 480px) {
-  .contact-dialog { padding: 28px 22px; }
+  .contact-dialog, .grind-dialog { padding: 28px 22px; }
+  .grind-dialog { padding: 30px 22px; }
   .dialog-close { top: 15px; right: 15px; }
-  .contact-dialog h2 { font-size: 45px; }
+  .grind-dialog .dialog-close { top: 20px; right: 18px; }
+  .contact-dialog h2, .grind-dialog h2 { font-size: 45px; }
   .dialog-email-row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 12px; }
   .dialog-email-icon { display: none; }
   .dialog-email { font-size: 12px; }
@@ -264,6 +303,14 @@ html.contact-dialog-open { overflow: hidden; }
   .project-sort button { font-size: 16px; }
   .projects-grid { grid-template-columns: 1fr; gap: 24px; }
   .project-card { padding: 26px; }
+  .grind-intro { display: block; }
+  .grind-overview { grid-template-columns: 1fr; gap: 26px; margin: 24px 0 32px; }
+  .grind-preview { display: none; }
+  .grind-gallery-header { padding-top: 24px; margin-bottom: 18px; }
+  .grind-gallery { gap: 20px; padding-bottom: 18px; }
+  .grind-gallery figure { flex-basis: min(240px, 76%); }
+  .grind-dialog { width: calc(100% - 32px); max-height: calc(100svh - 32px); padding: 34px 26px; }
+  .grind-dialog .dialog-close { top: 22px; right: 20px; }
   .project-meta { margin-bottom: 22px; }
   .experience-heading { padding-bottom: 25px; margin-bottom: 34px; }
   .experience-list { padding-left: 24px; gap: 24px; }
