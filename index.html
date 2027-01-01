@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=theme-24">
+  <link rel="stylesheet" href="styles.css?v=grind-logo-25">
   <script src="script.js?v=theme-18" defer></script>
 </head>
 <body id="top">
@@ -149,8 +149,13 @@
           </div>
           <div class="grind-intro">
             <div>
-              <h3 id="grind-title">Grind</h3>
-              <p class="project-subtitle">Health and fitness app</p>
+              <div class="grind-title-row">
+                <img class="grind-logo" src="assets/grind/logo.jpg" width="1024" height="1024" alt="" loading="lazy">
+                <div>
+                  <h3 id="grind-title">Grind</h3>
+                  <p class="project-subtitle">Health and fitness app</p>
+                </div>
+              </div>
               <p class="project-description">I’m building Grind to see how my daily habits change over time. One dashboard brings together workouts, sleep, heart rate and body composition.</p>
               <ul class="project-tags" aria-label="Grind technologies"><li>Swift</li><li>SwiftUI</li><li>HealthKit</li><li>OAuth 2.0</li><li>REST API</li><li>iOS</li><li>macOS</li></ul>
             </div>
@@ -326,8 +331,13 @@
     <button class="dialog-close" id="closeGrindDialog" type="button" aria-label="Close Grind dialog" autofocus>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
-    <p class="dialog-eyebrow">Mobile development · In progress</p>
-    <h2 id="grindDialogTitle">Grind</h2>
+    <div class="grind-dialog-header">
+      <img class="grind-logo grind-logo-dialog" src="assets/grind/logo.jpg" width="1024" height="1024" alt="" loading="lazy">
+      <div>
+        <p class="dialog-eyebrow">Mobile development · In progress</p>
+        <h2 id="grindDialogTitle">Grind</h2>
+      </div>
+    </div>
   </dialog>
 
   <!-- FOOTER -->
