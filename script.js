@@ -12,14 +12,17 @@ document.documentElement.classList.add('js');
 navToggle.hidden = false;
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* Theme toggle with localStorage persistence and browser UI theme-color sync. */
+/* Shared translation helper (loaded from i18n.js). */
+const i18n = window.portfolioI18n;
+const langToggle = document.getElementById('langToggle');
 const themeToggle = document.getElementById('themeToggle');
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
+/* Theme toggle with localStorage persistence and browser UI theme-color sync. */
 function applyTheme(theme) {
   const isLight = theme === 'light';
   document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
-  const label = isLight ? 'Switch to dark mode' : 'Switch to light mode';
+  const label = i18n.t(isLight ? 'theme.toDark' : 'theme.toLight');
   themeToggle.setAttribute('aria-label', label);
   themeToggle.setAttribute('title', label);
   themeToggle.setAttribute('aria-pressed', String(isLight));
@@ -42,7 +45,7 @@ themeToggle.addEventListener('click', () => {
 function closeMenu(returnFocus = false) {
   navLinks.classList.remove('is-open');
   navToggle.setAttribute('aria-expanded', 'false');
-  navToggle.setAttribute('aria-label', 'Open navigation');
+  navToggle.setAttribute('aria-label', i18n.t('nav.open'));
   if (returnFocus) navToggle.focus();
 }
 
@@ -51,7 +54,7 @@ navToggle.addEventListener('click', () => {
   const isOpen = navToggle.getAttribute('aria-expanded') !== 'true';
   navLinks.classList.toggle('is-open', isOpen);
   navToggle.setAttribute('aria-expanded', String(isOpen));
-  navToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+  navToggle.setAttribute('aria-label', i18n.t(isOpen ? 'nav.close' : 'nav.open'));
 });
 
 /* Close the mobile navigation after the visitor selects a page link */
@@ -172,9 +175,9 @@ function sortProjects(announce = false) {
     projectGrid.append(card);
   });
   if (announce) {
-    projectSortStatus.textContent = `Projects sorted by year, ${direction === 1 ? 'oldest' : 'newest'} first.`;
+    projectSortStatus.textContent = i18n.t(direction === 1 ? 'projects.announcedOldest' : 'projects.announcedNewest');
   }
-  projectSort.textContent = `Sort by year: ${direction === 1 ? 'oldest' : 'newest'} first`;
+  projectSort.textContent = i18n.t(direction === 1 ? 'projects.sortOldest' : 'projects.sortNewest');
   projectSort.setAttribute('aria-pressed', String(sortAscending));
   scheduleScroll();
 }
@@ -220,11 +223,21 @@ async function shareProjectLink(button, title, url) {
     return;
   }
   await navigator.clipboard.writeText(url);
-  button.setAttribute('aria-label', `${title} link copied`);
+  button.setAttribute('aria-label', i18n.t('projects.linkCopied', { title }));
+}
+
+const shareButtons = [...document.querySelectorAll('.project-arrow')];
+
+function updateShareLabels() {
+  shareButtons.forEach(shareButton => {
+    const projectCard = shareButton.closest('.project-card');
+    const title = shareButton.dataset.shareTitle || projectCard.querySelector('h3').textContent.trim();
+    shareButton.setAttribute('aria-label', i18n.t('projects.share', { title }));
+  });
 }
 
 /* Turn the secondary project icon into a share action instead of another repository link. */
-document.querySelectorAll('.project-arrow').forEach(shareButton => {
+shareButtons.forEach(shareButton => {
   shareButton.innerHTML = shareIconMarkup;
   const projectCard = shareButton.closest('.project-card');
   const projectTitle = shareButton.dataset.shareTitle || projectCard.querySelector('h3').textContent.trim();
@@ -232,7 +245,7 @@ document.querySelectorAll('.project-arrow').forEach(shareButton => {
   if (!projectLink) {
     const targetId = shareButton.dataset.shareTarget || projectCard.id;
     const shareUrl = `${window.location.origin}${window.location.pathname}#${targetId}`;
-    shareButton.setAttribute('aria-label', `Share ${projectTitle}`);
+    shareButton.setAttribute('aria-label', i18n.t('projects.share', { title: projectTitle }));
     shareButton.addEventListener('click', () => shareProjectLink(shareButton, projectTitle, shareUrl));
     return;
   }
@@ -240,7 +253,7 @@ document.querySelectorAll('.project-arrow').forEach(shareButton => {
   projectLink.querySelector('.project-link-icons').removeAttribute('aria-hidden');
   shareButton.setAttribute('role', 'button');
   shareButton.setAttribute('tabindex', '0');
-  shareButton.setAttribute('aria-label', `Share ${projectTitle}`);
+  shareButton.setAttribute('aria-label', i18n.t('projects.share', { title: projectTitle }));
   const shareProject = event => {
     event.preventDefault();
     event.stopPropagation();
@@ -328,7 +341,7 @@ if (typeof contactDialog.showModal === 'function') {
   const openContactDialog = event => {
     event.preventDefault();
     emailCopyStatus.textContent = '';
-    copyContactEmail.textContent = 'Copy';
+    copyContactEmail.textContent = i18n.t('contact.dialog.copy');
     contactDialog.showModal();
     document.documentElement.classList.add('contact-dialog-open');
   };
@@ -351,11 +364,11 @@ copyContactEmail.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(document.getElementById('dialogEmail').textContent.trim());
     if (contactDialog.open) {
-      copyContactEmail.textContent = 'Copied!';
-      emailCopyStatus.textContent = 'Email address copied.';
+      copyContactEmail.textContent = i18n.t('contact.dialog.copied');
+      emailCopyStatus.textContent = i18n.t('contact.dialog.copiedStatus');
     }
   } catch {
-    if (contactDialog.open) emailCopyStatus.textContent = 'Copy was unavailable. Select the email address above to copy it manually.';
+    if (contactDialog.open) emailCopyStatus.textContent = i18n.t('contact.dialog.copyError');
   } finally {
     copyContactEmail.disabled = false;
   }
@@ -373,7 +386,7 @@ contactForm.addEventListener('submit', async event => {
   submitButton.disabled = true;
   contactForm.setAttribute('aria-busy', 'true');
   formStatus.classList.remove('is-error');
-  formStatus.textContent = 'Sending your message…';
+  formStatus.textContent = i18n.t('contact.form.sending');
 
   /* Send the form data to the configured Formspree endpoint */
   try {
@@ -382,14 +395,39 @@ contactForm.addEventListener('submit', async event => {
     });
     if (!response.ok) throw new Error('Submission failed');
     contactForm.reset();
-    formStatus.textContent = 'Thank you! Your message was sent. I’ll reply soon.';
+    formStatus.textContent = i18n.t('contact.form.success');
   } catch {
     /* Keep the visitor's form content and offer a direct email fallback on failure */
     formStatus.classList.add('is-error');
-    formStatus.textContent = 'Your message couldn’t be sent. Please try again, or email me at beatrizristau.dev@gmail.com.';
+    formStatus.textContent = i18n.t('contact.form.error');
   } finally {
     /* Re-enable the form after either a successful or failed submission */
     submitButton.disabled = false;
     contactForm.removeAttribute('aria-busy');
+  }
+});
+
+/* Language switcher (English / Portuguese Brazil) with localStorage persistence. */
+function applyLanguage(lang) {
+  i18n.apply(lang);
+  const label = i18n.t('lang.aria');
+  langToggle.setAttribute('aria-label', label);
+  langToggle.setAttribute('title', label);
+  applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+  navToggle.setAttribute('aria-label', i18n.t(navToggle.getAttribute('aria-expanded') === 'true' ? 'nav.close' : 'nav.open'));
+  projectSort.textContent = i18n.t(sortAscending ? 'projects.sortOldest' : 'projects.sortNewest');
+  updateShareLabels();
+  scheduleScroll();
+}
+
+applyLanguage(i18n.getLanguage());
+langToggle.hidden = false;
+langToggle.addEventListener('click', () => {
+  const nextLang = i18n.getLanguage() === 'pt-BR' ? 'en' : 'pt-BR';
+  applyLanguage(nextLang);
+  try {
+    localStorage.setItem('lang', nextLang);
+  } catch {
+    /* Ignore storage errors in restricted browsing contexts. */
   }
 });

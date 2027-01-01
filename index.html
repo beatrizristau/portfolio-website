@@ -6,28 +6,32 @@
   <meta name="description" content="Beatriz Ristau">
   <meta name="theme-color" content="#090c15">
   <title>Beatriz Ristau</title>
-  <script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch{}</script>
+  <script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;const l=localStorage.getItem('lang');if(l==='pt-BR'||l==='en')document.documentElement.lang=l;}catch{}</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=grind-modal-share-28">
-  <script src="script.js?v=grind-modal-share-21" defer></script>
+  <link rel="stylesheet" href="styles.css?v=i18n-29">
+  <script src="i18n.js?v=1" defer></script>
+  <script src="script.js?v=i18n-22" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip.link">Skip to content</a>
   <header class="site-header" id="siteHeader">
     <div class="page-shell header-inner">
-      <a class="brand" href="#top" aria-label="Beatriz Ristau, home"><span class="brand-monogram">br<span class="brand-dot">.</span></span><span class="brand-caption">SOFTWARE<br>ENGINEER</span></a>
+      <a class="brand" href="#top" aria-label="Beatriz Ristau, home" data-i18n-attr="aria-label:brand.aria"><span class="brand-monogram">br<span class="brand-dot">.</span></span><span class="brand-caption" data-i18n-html="brand.caption">SOFTWARE<br>ENGINEER</span></a>
       <div class="header-actions">
+        <nav class="nav-links" id="navLinks" aria-label="Portfolio sections" data-i18n-attr="aria-label:nav.aria">
+          <a href="#about" data-i18n="nav.about">About</a><a href="#skills" data-i18n="nav.skills">Skills</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#experience" data-i18n="nav.experience">Experience</a><a href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language to Portuguese (Brazil)" title="Switch language to Portuguese (Brazil)" hidden>
+          <span class="lang-option" data-lang="en">EN</span><span class="lang-option" data-lang="pt-BR">PT</span>
+        </button>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode" hidden>
           <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
         </button>
         <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation" hidden><span></span><span></span></button>
-        <nav class="nav-links" id="navLinks" aria-label="Portfolio sections">
-          <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-        </nav>
       </div>
     </div>
     <div class="progress-track" aria-hidden="true"><div class="scroll-progress" id="scrollProgress"></div></div>
@@ -36,77 +40,77 @@
   <!-- HERO -->
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-portrait" src="assets/portrait-blue.png" alt="Smiling portrait with glasses against a light blue studio background" width="1672" height="941" fetchpriority="high">
+      <img class="hero-portrait" src="assets/portrait-blue.png" alt="Smiling portrait with glasses against a light blue studio background" data-i18n-attr="alt:hero.portraitAlt" width="1672" height="941" fetchpriority="high">
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow">Hi, I’m</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Hi, I’m</p>
         <h1 id="hero-title">Beatriz <span>Ristau</span></h1>
-        <p class="hero-role">Software engineer</p>
-        <p class="hero-description">I build robust backend systems with Java &amp; Spring Boot, turning complex problems into thoughtful, scalable digital experiences.</p>
+        <p class="hero-role" data-i18n="hero.role">Software engineer</p>
+        <p class="hero-description" data-i18n="hero.description">I build robust backend systems with Java &amp; Spring Boot, turning complex problems into thoughtful, scalable digital experiences.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
-          <a class="button button-glass" id="talkTrigger" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+          <a class="button button-primary" href="#projects" data-i18n-html="hero.explore">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="button button-glass" id="talkTrigger" href="#contact" data-i18n-html="hero.talk">Let’s talk <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <a class="hero-scroll" href="#about" aria-label="Scroll to about"><span>SCROLL</span><span aria-hidden="true">↓</span></a>
+      <a class="hero-scroll" href="#about" aria-label="Scroll to about" data-i18n-attr="aria-label:hero.scrollAria"><span data-i18n="hero.scroll">SCROLL</span><span aria-hidden="true">↓</span></a>
     </section>
 
     <!-- ABOUT ME -->
     <section id="about" class="content-section page-shell" aria-labelledby="about-title">
-      <p class="section-kicker"><span>[ 01 // About me ]</span><span>A little background</span></p>
+      <p class="section-kicker"><span data-i18n="about.kickerLeft">[ 01 // About me ]</span><span data-i18n="about.kickerRight">A little background</span></p>
       <div class="about-grid">
         <div class="about-intro">
-          <h2 id="about-title">Engineering<br>with <em>intent.</em></h2>
+          <h2 id="about-title" data-i18n-html="about.title">Engineering<br>with <em>intent.</em></h2>
         </div>
         <div class="about-copy prose">
-          <p>I am a passionate Software Engineer with a solid foundation in designing, developing, and deploying robust backend applications. I specialize in Java, Spring Boot, and object-oriented design, with hands-on experience building scalable backend services and developing RESTful APIs.</p>
-          <p>My background also includes working with relational databases like PostgreSQL and Spanner DB, and deploying solutions in cloud environments such as Google Cloud Platform (GCP). I’m driven by clean code, automation, and performance.</p>
-          <p>I am eager to contribute to innovative projects and am continuously looking to learn new technologies and concepts to improve as a developer. I am currently pursuing a master’s degree in computer science with a concentration in Artificial Intelligence.</p>
+          <p data-i18n="about.p1">I am a passionate Software Engineer with a solid foundation in designing, developing, and deploying robust backend applications. I specialize in Java, Spring Boot, and object-oriented design, with hands-on experience building scalable backend services and developing RESTful APIs.</p>
+          <p data-i18n="about.p2">My background also includes working with relational databases like PostgreSQL and Spanner DB, and deploying solutions in cloud environments such as Google Cloud Platform (GCP). I’m driven by clean code, automation, and performance.</p>
+          <p data-i18n="about.p3">I am eager to contribute to innovative projects and am continuously looking to learn new technologies and concepts to improve as a developer. I am currently pursuing a master’s degree in computer science with a concentration in Artificial Intelligence.</p>
         </div>
       </div>
     </section>
 
     <!-- SKILLS  -->
     <section id="skills" class="content-section page-shell" aria-labelledby="skills-title">
-      <p class="section-kicker"><span>[ 02 // Technical toolkit ]</span><span>The tools behind the work</span></p>
-      <div class="section-heading"><h2 id="skills-title">A considered <em>toolkit.</em></h2></div>
-      <div class="skill-tabs" id="skillTabs" role="tablist" aria-label="Skill categories" hidden>
-        <button class="skill-tab" id="skill-tab-all" type="button" role="tab" aria-controls="skills-panel" aria-selected="true" tabindex="0" data-skill-filter="all">All skills</button>
-        <button class="skill-tab" id="skill-tab-backend" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="backend">Backend</button>
-        <button class="skill-tab" id="skill-tab-frontend" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="frontend">Frontend</button>
-        <button class="skill-tab" id="skill-tab-languages" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="languages">Languages</button>
-        <button class="skill-tab" id="skill-tab-databases" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="databases">Databases</button>
-        <button class="skill-tab" id="skill-tab-cloud" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="cloud">Cloud &amp; DevOps</button>
-        <button class="skill-tab" id="skill-tab-messaging" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="messaging">Messaging</button>
-        <button class="skill-tab" id="skill-tab-tools" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="tools">Tools</button>
+      <p class="section-kicker"><span data-i18n="skills.kickerLeft">[ 02 // Technical toolkit ]</span><span data-i18n="skills.kickerRight">The tools behind the work</span></p>
+      <div class="section-heading"><h2 id="skills-title" data-i18n-html="skills.title">A considered <em>toolkit.</em></h2></div>
+      <div class="skill-tabs" id="skillTabs" role="tablist" aria-label="Skill categories" data-i18n-attr="aria-label:skills.tabsAria" hidden>
+        <button class="skill-tab" id="skill-tab-all" type="button" role="tab" aria-controls="skills-panel" aria-selected="true" tabindex="0" data-skill-filter="all" data-i18n="skills.all">All skills</button>
+        <button class="skill-tab" id="skill-tab-backend" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="backend" data-i18n="skills.backend">Backend</button>
+        <button class="skill-tab" id="skill-tab-frontend" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="frontend" data-i18n="skills.frontend">Frontend</button>
+        <button class="skill-tab" id="skill-tab-languages" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="languages" data-i18n="skills.languages">Languages</button>
+        <button class="skill-tab" id="skill-tab-databases" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="databases" data-i18n="skills.databases">Databases</button>
+        <button class="skill-tab" id="skill-tab-cloud" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="cloud" data-i18n="skills.cloud">Cloud &amp; DevOps</button>
+        <button class="skill-tab" id="skill-tab-messaging" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="messaging" data-i18n="skills.messaging">Messaging</button>
+        <button class="skill-tab" id="skill-tab-tools" type="button" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1" data-skill-filter="tools" data-i18n="skills.tools">Tools</button>
       </div>
       <div class="skill-panels" id="skills-panel">
         <section class="skill-category" data-skill-category="backend" aria-labelledby="skill-heading-backend">
-          <h3 id="skill-heading-backend"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01M12 7h4M12 17h4"/></svg></span>Backend</h3>
+          <h3 id="skill-heading-backend"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01M12 7h4M12 17h4"/></svg></span><span class="skill-heading-text" data-i18n="skills.backend">Backend</span></h3>
           <ul class="skill-list"><li>Spring Boot</li><li>Spring Framework</li><li>Hibernate</li><li>Node.js</li></ul>
         </section>
         <section class="skill-category" data-skill-category="frontend" aria-labelledby="skill-heading-frontend">
-          <h3 id="skill-heading-frontend"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="4" width="17" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>Frontend</h3>
+          <h3 id="skill-heading-frontend"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="4" width="17" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="skill-heading-text" data-i18n="skills.frontend">Frontend</span></h3>
           <ul class="skill-list"><li>React</li><li>Bootstrap</li></ul>
         </section>
         <section class="skill-category" data-skill-category="languages" aria-labelledby="skill-heading-languages">
-          <h3 id="skill-heading-languages"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>Languages</h3>
+          <h3 id="skill-heading-languages"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span class="skill-heading-text" data-i18n="skills.languages">Languages</span></h3>
           <ul class="skill-list"><li>Java</li><li>JavaScript</li><li>Python</li><li>C</li></ul>
         </section>
         <section class="skill-category" data-skill-category="databases" aria-labelledby="skill-heading-databases">
-          <h3 id="skill-heading-databases"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>Databases</h3>
+          <h3 id="skill-heading-databases"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="skill-heading-text" data-i18n="skills.databases">Databases</span></h3>
           <ul class="skill-list"><li>PostgreSQL</li><li>MySQL</li><li>Cloud Spanner</li></ul>
         </section>
         <section class="skill-category" data-skill-category="cloud" aria-labelledby="skill-heading-cloud">
-          <h3 id="skill-heading-cloud"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z"/></svg></span>Cloud &amp; DevOps</h3>
+          <h3 id="skill-heading-cloud"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z"/></svg></span><span class="skill-heading-text" data-i18n="skills.cloud">Cloud &amp; DevOps</span></h3>
           <ul class="skill-list"><li>AWS</li><li>Google Cloud Platform</li><li>Docker</li></ul>
         </section>
         <section class="skill-category" data-skill-category="messaging" aria-labelledby="skill-heading-messaging">
-          <h3 id="skill-heading-messaging"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg></span>Messaging</h3>
+          <h3 id="skill-heading-messaging"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg></span><span class="skill-heading-text" data-i18n="skills.messaging">Messaging</span></h3>
           <ul class="skill-list"><li>Apache Kafka</li><li>Google Pub/Sub</li></ul>
         </section>
         <section class="skill-category" data-skill-category="tools" aria-labelledby="skill-heading-tools">
-          <h3 id="skill-heading-tools"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M14.5 6.5a5 5 0 0 0-6.7 6.7L3.5 17.5a2.1 2.1 0 0 0 3 3l4.3-4.3a5 5 0 0 0 6.7-6.7l-3 3-3-3 3-3Z"/></svg></span>Tools</h3>
+          <h3 id="skill-heading-tools"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M14.5 6.5a5 5 0 0 0-6.7 6.7L3.5 17.5a2.1 2.1 0 0 0 3 3l4.3-4.3a5 5 0 0 0 6.7-6.7l-3 3-3-3 3-3Z"/></svg></span><span class="skill-heading-text" data-i18n="skills.tools">Tools</span></h3>
           <ul class="skill-list"><li>Git</li><li>GitHub</li><li>Jira</li></ul>
         </section>
       </div>
@@ -114,9 +118,9 @@
 
     <!-- PROJECTS -->
     <section id="projects" class="content-section page-shell" aria-labelledby="projects-title">
-      <p class="section-kicker"><span>[ 03 // Projects ]</span><span>Selected work</span></p>
+      <p class="section-kicker"><span data-i18n="projects.kickerLeft">[ 03 // Projects ]</span><span data-i18n="projects.kickerRight">Selected work</span></p>
       <div class="section-heading projects-heading">
-        <h2 id="projects-title">Featured <em>projects.</em></h2>
+        <h2 id="projects-title" data-i18n-html="projects.title">Featured <em>projects.</em></h2>
         <div class="project-sort" id="projectSortControl" hidden>
           <div class="project-sort-field">
             <svg class="project-sort-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h11M4 18h6"/></svg>
@@ -127,25 +131,25 @@
       <p class="sr-only" id="projectSortStatus" role="status" aria-live="polite"></p>
       <div class="projects-grid" id="projects-grid">
         <article class="project-card" aria-labelledby="project-01-title">
-          <div class="project-meta"><span class="project-number"><span class="project-index">01</span> // <time datetime="2021">2021</time></span><span class="project-category">Systems programming</span></div>
+          <div class="project-meta"><span class="project-number"><span class="project-index">01</span> // <time datetime="2021">2021</time></span><span class="project-category" data-i18n="projects.techos.category">Systems programming</span></div>
           <h3 id="project-01-title">TechOS</h3>
-          <p class="project-subtitle">A lightweight operating system</p>
-          <p class="project-description">A lightweight operating system written in C. An exploration of what happens beneath the applications we use every day.</p>
-          <ul class="project-tags" aria-label="TechOS technologies"><li>C</li></ul>
-          <a class="project-link" href="https://github.com/beatrizristau/TechOS" target="_blank" rel="noopener noreferrer" aria-label="View TechOS repository on GitHub"><span class="project-link-label">View repository</span><span class="project-link-icons" aria-hidden="true"><span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.82c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></span><span class="project-icon project-arrow">↗</span></span></a>
+          <p class="project-subtitle" data-i18n="projects.techos.subtitle">A lightweight operating system</p>
+          <p class="project-description" data-i18n="projects.techos.description">A lightweight operating system written in C. An exploration of what happens beneath the applications we use every day.</p>
+          <ul class="project-tags" aria-label="TechOS technologies" data-i18n-attr="aria-label:projects.techos.tagsAria"><li>C</li></ul>
+          <a class="project-link" href="https://github.com/beatrizristau/TechOS" target="_blank" rel="noopener noreferrer" aria-label="View TechOS repository on GitHub" data-i18n-attr="aria-label:projects.techos.repoAria"><span class="project-link-label" data-i18n="projects.viewRepo">View repository</span><span class="project-link-icons" aria-hidden="true"><span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.82c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></span><span class="project-icon project-arrow">↗</span></span></a>
         </article>
         <article class="project-card" aria-labelledby="project-02-title">
-          <div class="project-meta"><span class="project-number"><span class="project-index">02</span> // <time datetime="2025">2025</time></span><span class="project-category">Full-stack development</span></div>
+          <div class="project-meta"><span class="project-number"><span class="project-index">02</span> // <time datetime="2025">2025</time></span><span class="project-category" data-i18n="projects.employee.category">Full-stack development</span></div>
           <h3 id="project-02-title">Employee Management</h3>
-          <p class="project-subtitle">A connected frontend and backend</p>
-          <p class="project-description">A full-stack employee management web application, built to learn React and connect a responsive interface to a Java backend.</p>
-          <ul class="project-tags" aria-label="Employee Management technologies"><li>React</li><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>JWT</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>Vite</li><li>Axios</li></ul>
-          <a class="project-link" href="https://github.com/beatrizristau/employee-management" target="_blank" rel="noopener noreferrer" aria-label="View Employee Management repository on GitHub"><span class="project-link-label">View repository</span><span class="project-link-icons" aria-hidden="true"><span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.82c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></span><span class="project-icon project-arrow">↗</span></span></a>
+          <p class="project-subtitle" data-i18n="projects.employee.subtitle">A connected frontend and backend</p>
+          <p class="project-description" data-i18n="projects.employee.description">A full-stack employee management web application, built to learn React and connect a responsive interface to a Java backend.</p>
+          <ul class="project-tags" aria-label="Employee Management technologies" data-i18n-attr="aria-label:projects.employee.tagsAria"><li>React</li><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>JWT</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>Vite</li><li>Axios</li></ul>
+          <a class="project-link" href="https://github.com/beatrizristau/employee-management" target="_blank" rel="noopener noreferrer" aria-label="View Employee Management repository on GitHub" data-i18n-attr="aria-label:projects.employee.repoAria"><span class="project-link-label" data-i18n="projects.viewRepo">View repository</span><span class="project-link-icons" aria-hidden="true"><span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.82c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></span><span class="project-icon project-arrow">↗</span></span></a>
         </article>
         <article class="project-card grind-card" id="grind" aria-labelledby="grind-title">
           <div class="project-meta">
-            <span class="project-number"><span class="project-index">03</span> // <time datetime="2026">2026</time> · In progress</span>
-            <span class="project-category">Mobile development</span>
+            <span class="project-number"><span class="project-index">03</span> // <time datetime="2026">2026</time> · <span data-i18n="projects.grind.status">In progress</span></span>
+            <span class="project-category" data-i18n="projects.grind.category">Mobile development</span>
           </div>
           <div class="grind-intro">
             <div>
@@ -153,11 +157,11 @@
                 <img class="grind-logo" src="assets/grind/logo.jpg" width="1024" height="1024" alt="" loading="lazy">
                 <div>
                   <h3 id="grind-title">Grind</h3>
-                  <p class="project-subtitle">Health and fitness app</p>
+                  <p class="project-subtitle" data-i18n="projects.grind.subtitle">Health and fitness app</p>
                 </div>
               </div>
-              <p class="project-description">I’m building Grind to see how my daily habits change over time. One dashboard brings together workouts, sleep, heart rate and body composition.</p>
-              <ul class="project-tags" aria-label="Grind technologies"><li>Swift</li><li>SwiftUI</li><li>HealthKit</li><li>OAuth 2.0</li><li>REST API</li><li>iOS</li><li>macOS</li></ul>
+              <p class="project-description" data-i18n="projects.grind.description">I’m building Grind to see how my daily habits change over time. One dashboard brings together workouts, sleep, heart rate and body composition.</p>
+              <ul class="project-tags" aria-label="Grind technologies" data-i18n-attr="aria-label:projects.grind.tagsAria"><li>Swift</li><li>SwiftUI</li><li>HealthKit</li><li>OAuth 2.0</li><li>REST API</li><li>iOS</li><li>macOS</li></ul>
             </div>
             <div class="grind-preview" aria-hidden="true">
               <img src="assets/grind/overview.png" alt="" loading="lazy">
@@ -166,87 +170,87 @@
           </div>
           <div class="project-link grind-actions" id="grindActions" hidden>
             <button class="grind-trigger" id="grindTrigger" type="button" aria-haspopup="dialog" aria-controls="grindDialog">
-              <span>View screenshots &amp; details</span>
+              <span data-i18n="projects.grind.viewDetails">View screenshots &amp; details</span>
               <span class="project-icon" aria-hidden="true"></span>
             </button>
             <button class="project-icon project-arrow grind-share" id="grindShare" type="button" aria-label="Share Grind"></button>
           </div>
           <details class="grind-details">
             <summary class="project-link">
-              <span class="grind-show">View screenshots &amp; details</span>
-              <span class="grind-hide">Hide screenshots &amp; details</span>
+              <span class="grind-show" data-i18n="projects.grind.viewDetails">View screenshots &amp; details</span>
+              <span class="grind-hide" data-i18n="projects.grind.hideDetails">Hide screenshots &amp; details</span>
               <span class="project-icon" aria-hidden="true"></span>
             </summary>
             <div class="grind-content" id="grindContent">
               <div class="grind-overview">
                 <section class="grind-story" aria-labelledby="grindWhyTitle">
-                  <h4 class="grind-label" id="grindWhyTitle">Why I built Grind</h4>
-                  <p class="project-description" id="grindWhy">I currently use an Apple Watch, a WHOOP band, and I own a smart scale that tracks over 50 body metrics. Each has its own app. To review a week of workouts, sleep, and weigh-ins, I have to switch between apps and line up the dates myself.</p>
+                  <h4 class="grind-label" id="grindWhyTitle" data-i18n="projects.grind.whyTitle">Why I built Grind</h4>
+                  <p class="project-description" id="grindWhy" data-i18n="projects.grind.whyBody">I currently use an Apple Watch, a WHOOP band, and I own a smart scale that tracks over 50 body metrics. Each has its own app. To review a week of workouts, sleep, and weigh-ins, I have to switch between apps and line up the dates myself.</p>
                 </section>
                 <section aria-labelledby="grindDashboardTitle">
-                  <h4 class="grind-label" id="grindDashboardTitle">One dashboard for all three</h4>
-                  <p class="project-description">I started building Grind to bring those sources into one dashboard. I can check today’s steps, then compare activity across months or look at how sleep, workouts, and body composition change over time.</p>
+                  <h4 class="grind-label" id="grindDashboardTitle" data-i18n="projects.grind.dashboardTitle">One dashboard for all three</h4>
+                  <p class="project-description" data-i18n="projects.grind.dashboardBody">I started building Grind to bring those sources into one dashboard. I can check today’s steps, then compare activity across months or look at how sleep, workouts, and body composition change over time.</p>
                 </section>
                 <section aria-labelledby="grindAiTitle">
-                  <h4 class="grind-label" id="grindAiTitle">What’s next for Grind</h4>
-                  <p class="project-description">I plan to add an AI assistant so I can ask questions about my own data. I’d like to ask, “How did I sleep on workout days compared with rest days this month?” and see the dates and measurements behind the answer.</p>
+                  <h4 class="grind-label" id="grindAiTitle" data-i18n="projects.grind.aiTitle">What’s next for Grind</h4>
+                  <p class="project-description" data-i18n="projects.grind.aiBody">I plan to add an AI assistant so I can ask questions about my own data. I’d like to ask, “How did I sleep on workout days compared with rest days this month?” and see the dates and measurements behind the answer.</p>
                 </section>
               </div>
               <div class="grind-gallery-header">
-                <h4 class="grind-label" id="grindGalleryTitle">iPhone screenshots</h4>
+                <h4 class="grind-label" id="grindGalleryTitle" data-i18n="projects.grind.galleryTitle">iPhone screenshots</h4>
                 <div class="grind-controls" hidden>
-                  <button class="project-icon" type="button" aria-label="Previous screenshot" aria-controls="grind-gallery">←</button>
-                  <button class="project-icon" type="button" aria-label="Next screenshot" aria-controls="grind-gallery">→</button>
+                  <button class="project-icon" type="button" aria-label="Previous screenshot" data-i18n-attr="aria-label:projects.grind.prevAria" aria-controls="grind-gallery">←</button>
+                  <button class="project-icon" type="button" aria-label="Next screenshot" data-i18n-attr="aria-label:projects.grind.nextAria" aria-controls="grind-gallery">→</button>
                 </div>
               </div>
               <div class="grind-gallery" id="grind-gallery" tabindex="0" role="region" aria-labelledby="grindGalleryTitle">
                 <figure>
-                  <a href="assets/grind/overview.png" target="_blank" rel="noopener" aria-label="Open full-size overview screenshot in a new tab">
-                    <img src="assets/grind/overview.png" width="1320" height="2868" loading="lazy" alt="Daily steps, weekly trend and health highlights">
+                  <a href="assets/grind/overview.png" target="_blank" rel="noopener" aria-label="Open full-size overview screenshot in a new tab" data-i18n-attr="aria-label:projects.grind.shot.overview.aria">
+                    <img src="assets/grind/overview.png" width="1320" height="2868" loading="lazy" alt="Daily steps, weekly trend and health highlights" data-i18n-attr="alt:projects.grind.shot.overview.alt">
                   </a>
-                  <figcaption>Overview</figcaption>
+                  <figcaption data-i18n="projects.grind.shot.overview.caption">Overview</figcaption>
                 </figure>
                 <figure>
-                  <a href="assets/grind/activity.png" target="_blank" rel="noopener" aria-label="Open full-size activity screenshot in a new tab">
-                    <img src="assets/grind/activity.png" width="1320" height="2868" loading="lazy" alt="30-day activity totals and daily step counts">
+                  <a href="assets/grind/activity.png" target="_blank" rel="noopener" aria-label="Open full-size activity screenshot in a new tab" data-i18n-attr="aria-label:projects.grind.shot.activity.aria">
+                    <img src="assets/grind/activity.png" width="1320" height="2868" loading="lazy" alt="30-day activity totals and daily step counts" data-i18n-attr="alt:projects.grind.shot.activity.alt">
                   </a>
-                  <figcaption>Activity</figcaption>
+                  <figcaption data-i18n="projects.grind.shot.activity.caption">Activity</figcaption>
                 </figure>
                 <figure>
-                  <a href="assets/grind/heart.png" target="_blank" rel="noopener" aria-label="Open full-size heart screenshot in a new tab">
-                    <img src="assets/grind/heart.png" width="1320" height="2868" loading="lazy" alt="Resting heart rate, blood oxygen and pulse curve">
+                  <a href="assets/grind/heart.png" target="_blank" rel="noopener" aria-label="Open full-size heart screenshot in a new tab" data-i18n-attr="aria-label:projects.grind.shot.heart.aria">
+                    <img src="assets/grind/heart.png" width="1320" height="2868" loading="lazy" alt="Resting heart rate, blood oxygen and pulse curve" data-i18n-attr="alt:projects.grind.shot.heart.alt">
                   </a>
-                  <figcaption>Heart</figcaption>
+                  <figcaption data-i18n="projects.grind.shot.heart.caption">Heart</figcaption>
                 </figure>
                 <figure>
-                  <a href="assets/grind/sleep.png" target="_blank" rel="noopener" aria-label="Open full-size sleep screenshot in a new tab">
-                    <img src="assets/grind/sleep.png" width="1320" height="2868" loading="lazy" alt="Sleep duration and breakdown by stage">
+                  <a href="assets/grind/sleep.png" target="_blank" rel="noopener" aria-label="Open full-size sleep screenshot in a new tab" data-i18n-attr="aria-label:projects.grind.shot.sleep.aria">
+                    <img src="assets/grind/sleep.png" width="1320" height="2868" loading="lazy" alt="Sleep duration and breakdown by stage" data-i18n-attr="alt:projects.grind.shot.sleep.alt">
                   </a>
-                  <figcaption>Sleep</figcaption>
+                  <figcaption data-i18n="projects.grind.shot.sleep.caption">Sleep</figcaption>
                 </figure>
                 <figure>
-                  <a href="assets/grind/workouts.png" target="_blank" rel="noopener" aria-label="Open full-size workouts screenshot in a new tab">
-                    <img src="assets/grind/workouts.png" width="1320" height="2868" loading="lazy" alt="Workout history with activity filters and session totals">
+                  <a href="assets/grind/workouts.png" target="_blank" rel="noopener" aria-label="Open full-size workouts screenshot in a new tab" data-i18n-attr="aria-label:projects.grind.shot.workouts.aria">
+                    <img src="assets/grind/workouts.png" width="1320" height="2868" loading="lazy" alt="Workout history with activity filters and session totals" data-i18n-attr="alt:projects.grind.shot.workouts.alt">
                   </a>
-                  <figcaption>Workouts</figcaption>
+                  <figcaption data-i18n="projects.grind.shot.workouts.caption">Workouts</figcaption>
                 </figure>
                 <figure>
-                  <a href="assets/grind/body.png" target="_blank" rel="noopener" aria-label="Open full-size body composition screenshot in a new tab">
-                    <img src="assets/grind/body.png" width="1320" height="2868" loading="lazy" alt="Weight, BMI, muscle mass and body fat measurements">
+                  <a href="assets/grind/body.png" target="_blank" rel="noopener" aria-label="Open full-size body composition screenshot in a new tab" data-i18n-attr="aria-label:projects.grind.shot.body.aria">
+                    <img src="assets/grind/body.png" width="1320" height="2868" loading="lazy" alt="Weight, BMI, muscle mass and body fat measurements" data-i18n-attr="alt:projects.grind.shot.body.alt">
                   </a>
-                  <figcaption>Body composition</figcaption>
+                  <figcaption data-i18n="projects.grind.shot.body.caption">Body composition</figcaption>
                 </figure>
                 <figure>
-                  <a href="assets/grind/body-fat.png" target="_blank" rel="noopener" aria-label="Open full-size body fat screenshot in a new tab">
-                    <img src="assets/grind/body-fat.png" width="1320" height="2868" loading="lazy" alt="Body fat trend and distribution across five body regions">
+                  <a href="assets/grind/body-fat.png" target="_blank" rel="noopener" aria-label="Open full-size body fat screenshot in a new tab" data-i18n-attr="aria-label:projects.grind.shot.bodyFat.aria">
+                    <img src="assets/grind/body-fat.png" width="1320" height="2868" loading="lazy" alt="Body fat trend and distribution across five body regions" data-i18n-attr="alt:projects.grind.shot.bodyFat.alt">
                   </a>
-                  <figcaption>Body fat</figcaption>
+                  <figcaption data-i18n="projects.grind.shot.bodyFat.caption">Body fat</figcaption>
                 </figure>
                 <figure>
-                  <a href="assets/grind/body-muscle.png" target="_blank" rel="noopener" aria-label="Open full-size muscle mass screenshot in a new tab">
-                    <img src="assets/grind/body-muscle.png" width="1320" height="2868" loading="lazy" alt="Muscle distribution across the arms, legs and torso">
+                  <a href="assets/grind/body-muscle.png" target="_blank" rel="noopener" aria-label="Open full-size muscle mass screenshot in a new tab" data-i18n-attr="aria-label:projects.grind.shot.bodyMuscle.aria">
+                    <img src="assets/grind/body-muscle.png" width="1320" height="2868" loading="lazy" alt="Muscle distribution across the arms, legs and torso" data-i18n-attr="alt:projects.grind.shot.bodyMuscle.alt">
                   </a>
-                  <figcaption>Muscle mass</figcaption>
+                  <figcaption data-i18n="projects.grind.shot.bodyMuscle.caption">Muscle mass</figcaption>
                 </figure>
               </div>
             </div>
@@ -257,46 +261,46 @@
 
     <!-- EXPERIENCE -->
     <section id="experience" class="content-section experience-section page-shell" aria-labelledby="experience-title">
-      <p class="section-kicker"><span>[ 04 // Experience ]</span><span>My professional journey</span></p>
+      <p class="section-kicker"><span data-i18n="experience.kickerLeft">[ 04 // Experience ]</span><span data-i18n="experience.kickerRight">My professional journey</span></p>
       <div class="section-heading experience-heading">
-        <h2 id="experience-title">Experience.<br>Lasting <em>impact.</em></h2>
+        <h2 id="experience-title" data-i18n-html="experience.title">Experience.<br>Lasting <em>impact.</em></h2>
       </div>
       <div class="experience-list">
         <article class="experience-item experience-current" aria-labelledby="amex-role">
           <div class="experience-card-header">
             <div class="experience-role"><h3 id="amex-role">Software Engineer II - Premium </h3></div>
-            <p class="experience-date"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><span><time datetime="2023-04">April 2023</time> — Present</span></p>
+            <p class="experience-date"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><span><time datetime="2023-04" data-i18n="experience.amex.start">April 2023</time> — <span data-i18n="experience.amex.end">Present</span></span></p>
           </div>
-          <p class="company"><span>American Express</span><span class="experience-location-separator" aria-hidden="true"></span><span class="experience-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg> Phoenix, AZ / Hybrid</span></p>
-          <p class="experience-summary">Developed and maintained infrastructure for the Amex Big Data Platform.</p>
+          <p class="company"><span>American Express</span><span class="experience-location-separator" aria-hidden="true"></span><span class="experience-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg> <span data-i18n="experience.amex.location">Phoenix, AZ / Hybrid</span></span></p>
+          <p class="experience-summary" data-i18n="experience.amex.summary">Developed and maintained infrastructure for the Amex Big Data Platform.</p>
           <ul class="experience-highlights">
-            <li>Orchestrated GCP Airflow DAGs and executed Dataflow jobs.</li>
-            <li>Used Pub/Sub for event-driven, scalable BigQuery data pipelines.</li>
+            <li data-i18n="experience.amex.h1">Orchestrated GCP Airflow DAGs and executed Dataflow jobs.</li>
+            <li data-i18n="experience.amex.h2">Used Pub/Sub for event-driven, scalable BigQuery data pipelines.</li>
           </ul>
-          <ul class="project-tags" aria-label="Technologies used at American Express"><li>GCP</li><li>Airflow</li><li>Dataflow</li><li>Pub/Sub</li><li>BigQuery</li></ul>
+          <ul class="project-tags" aria-label="Technologies used at American Express" data-i18n-attr="aria-label:experience.amex.tagsAria"><li>GCP</li><li>Airflow</li><li>Dataflow</li><li>Pub/Sub</li><li>BigQuery</li></ul>
         </article>
         <article class="experience-item" aria-labelledby="apolis-role">
           <div class="experience-card-header">
             <div class="experience-role"><h3 id="apolis-role">Java Developer Trainee</h3></div>
-            <p class="experience-date"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><span><time datetime="2022-07">July 2022</time> — <time datetime="2023-03">March 2023</time></span></p>
+            <p class="experience-date"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><span><time datetime="2022-07" data-i18n="experience.apolis.start">July 2022</time> — <time datetime="2023-03" data-i18n="experience.apolis.end">March 2023</time></span></p>
           </div>
-          <p class="company"><span>Apolis</span><span class="experience-location-separator" aria-hidden="true"></span><span class="experience-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg> Remote</span></p>
-          <p class="experience-summary">Completed intensive Java training.</p>
-          <ul class="experience-highlights"><li>Translated requirements into development plans.</li></ul>
-          <ul class="project-tags" aria-label="Technologies used at Apolis"><li>Java</li><li>Spring Boot</li></ul>
+          <p class="company"><span>Apolis</span><span class="experience-location-separator" aria-hidden="true"></span><span class="experience-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg> <span data-i18n="experience.apolis.location">Remote</span></span></p>
+          <p class="experience-summary" data-i18n="experience.apolis.summary">Completed intensive Java training.</p>
+          <ul class="experience-highlights"><li data-i18n="experience.apolis.h1">Translated requirements into development plans.</li></ul>
+          <ul class="project-tags" aria-label="Technologies used at Apolis" data-i18n-attr="aria-label:experience.apolis.tagsAria"><li>Java</li><li>Spring Boot</li></ul>
         </article>
       </div>
     </section>
 
     <!-- CONTACT  -->
     <section id="contact" class="content-section contact-section page-shell" aria-labelledby="contact-title">
-      <p class="section-kicker"><span>[ 05 // Get in touch ]</span><span>Let’s work together</span></p>
-      <div class="contact-grid"><div class="contact-copy"><h2 id="contact-title">Let’s build<br>something <em>meaningful.</em></h2><p>Have a project in mind, an opportunity to share,<br class="desktop-break"> or just want to say hello? I’d love to hear from you.</p>
-        <div class="hero-socials contact-socials" aria-label="Contact links">
+      <p class="section-kicker"><span data-i18n="contact.kickerLeft">[ 05 // Get in touch ]</span><span data-i18n="contact.kickerRight">Let’s work together</span></p>
+      <div class="contact-grid"><div class="contact-copy"><h2 id="contact-title" data-i18n-html="contact.title">Let’s build<br>something <em>meaningful.</em></h2><p data-i18n-html="contact.copy">Have a project in mind, an opportunity to share,<br class="desktop-break"> or just want to say hello? I’d love to hear from you.</p>
+        <div class="hero-socials contact-socials" aria-label="Contact links" data-i18n-attr="aria-label:contact.socialsAria">
           <a href="https://github.com/beatrizristau" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.82c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
           </a>
-          <a href="#contactDialog" id="emailContactTrigger" aria-label="Show email address">
+          <a href="#contactDialog" id="emailContactTrigger" aria-label="Show email address" data-i18n-attr="aria-label:contact.emailTriggerAria">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm9 7.2L20.2 7H3.8l8.2 5.2Zm0 2.3L3 8.8V17h18V8.8l-9 5.7Z"/></svg>
           </a>
           <a href="https://linkedin.com/in/beatriz-ristau" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
@@ -305,10 +309,10 @@
         </div>
       </div>
         <form class="contact-form" id="contactForm" action="https://formspree.io/f/mqabwjgv" method="POST">
-          <div class="form-row"><div class="form-field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Your name" required></div><div class="form-field"><label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required></div></div>
-          <div class="form-field"><label for="subject">Subject</label><input id="subject" name="subject" placeholder="What do you have in mind?" required></div>
-          <div class="form-field"><label for="message">Your message</label><textarea id="message" name="message" rows="4" placeholder="Tell me a little about it…" required></textarea></div>
-          <button class="button button-primary" type="submit">Send message <span aria-hidden="true">↗</span></button>
+          <div class="form-row"><div class="form-field"><label for="name" data-i18n="contact.form.nameLabel">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Your name" data-i18n-attr="placeholder:contact.form.namePlaceholder" required></div><div class="form-field"><label for="email" data-i18n="contact.form.emailLabel">Email address</label><input id="email" type="email" name="email" autocomplete="email" placeholder="you@example.com" data-i18n-attr="placeholder:contact.form.emailPlaceholder" required></div></div>
+          <div class="form-field"><label for="subject" data-i18n="contact.form.subjectLabel">Subject</label><input id="subject" name="subject" placeholder="What do you have in mind?" data-i18n-attr="placeholder:contact.form.subjectPlaceholder" required></div>
+          <div class="form-field"><label for="message" data-i18n="contact.form.messageLabel">Your message</label><textarea id="message" name="message" rows="4" placeholder="Tell me a little about it…" data-i18n-attr="placeholder:contact.form.messagePlaceholder" required></textarea></div>
+          <button class="button button-primary" type="submit" data-i18n-html="contact.form.submit">Send message <span aria-hidden="true">↗</span></button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -316,16 +320,16 @@
   </main>
 
   <dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactDialogTitle" aria-describedby="contactDialogDescription">
-    <button class="dialog-close" id="closeContactDialog" type="button" aria-label="Close contact dialog" autofocus>
+    <button class="dialog-close" id="closeContactDialog" type="button" aria-label="Close contact dialog" data-i18n-attr="aria-label:contact.dialog.closeAria" autofocus>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
-    <p class="dialog-eyebrow">Direct communication</p>
-    <h2 id="contactDialogTitle">Let’s Connect</h2>
-    <p class="dialog-description" id="contactDialogDescription">Have a project in mind, an opportunity to share, or just want to say hello? I’d love to hear from you.</p>
+    <p class="dialog-eyebrow" data-i18n="contact.dialog.eyebrow">Direct communication</p>
+    <h2 id="contactDialogTitle" data-i18n="contact.dialog.title">Let’s Connect</h2>
+    <p class="dialog-description" id="contactDialogDescription" data-i18n="contact.dialog.description">Have a project in mind, an opportunity to share, or just want to say hello? I’d love to hear from you.</p>
     <div class="dialog-email-row">
       <svg class="dialog-email-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
       <span class="dialog-email" id="dialogEmail">beatrizristau.dev@gmail.com</span>
-      <button class="dialog-copy" id="copyContactEmail" type="button" aria-label="Copy email address">Copy</button>
+      <button class="dialog-copy" id="copyContactEmail" type="button" aria-label="Copy email address" data-i18n="contact.dialog.copy" data-i18n-attr="aria-label:contact.dialog.copyAria">Copy</button>
     </div>
     <p class="dialog-copy-status" id="emailCopyStatus" role="status" aria-live="polite"></p>
   </dialog>
@@ -333,20 +337,20 @@
   <dialog class="grind-dialog" id="grindDialog" aria-labelledby="grindDialogTitle" aria-describedby="grindWhy">
     <div class="grind-dialog-actions">
       <button class="dialog-close dialog-share project-arrow" id="grindDialogShare" type="button" aria-label="Share Grind" data-share-title="Grind" data-share-target="grind"></button>
-      <button class="dialog-close" id="closeGrindDialog" type="button" aria-label="Close Grind dialog" autofocus>
+      <button class="dialog-close" id="closeGrindDialog" type="button" aria-label="Close Grind dialog" data-i18n-attr="aria-label:projects.grind.closeAria" autofocus>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>
     <div class="grind-dialog-header">
       <img class="grind-logo grind-logo-dialog" src="assets/grind/logo.jpg" width="1024" height="1024" alt="" loading="lazy">
       <div>
-        <p class="dialog-eyebrow">Mobile development · In progress</p>
+        <p class="dialog-eyebrow" data-i18n="projects.grind.dialogEyebrow">Mobile development · In progress</p>
         <h2 id="grindDialogTitle">Grind</h2>
       </div>
     </div>
   </dialog>
 
   <!-- FOOTER -->
-  <footer class="site-footer page-shell"><span>© <span id="year">2026</span> Beatriz Ristau</span><span class="footer-note">Thoughtfully built. Always evolving.</span><a href="#top">Back to top ↑</a></footer>
+  <footer class="site-footer page-shell"><span>© <span id="year">2026</span> Beatriz Ristau</span><span class="footer-note" data-i18n="footer.note">Thoughtfully built. Always evolving.</span><a href="#top" data-i18n="footer.top">Back to top ↑</a></footer>
 </body>
 </html>
