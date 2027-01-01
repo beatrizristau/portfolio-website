@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=grind-logo-25">
-  <script src="script.js?v=theme-18" defer></script>
+  <link rel="stylesheet" href="styles.css?v=grind-modal-share-28">
+  <script src="script.js?v=grind-modal-share-21" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -142,7 +142,7 @@
           <ul class="project-tags" aria-label="Employee Management technologies"><li>React</li><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>JWT</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>Vite</li><li>Axios</li></ul>
           <a class="project-link" href="https://github.com/beatrizristau/employee-management" target="_blank" rel="noopener noreferrer" aria-label="View Employee Management repository on GitHub"><span class="project-link-label">View repository</span><span class="project-link-icons" aria-hidden="true"><span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.82c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></span><span class="project-icon project-arrow">↗</span></span></a>
         </article>
-        <article class="project-card grind-card" aria-labelledby="grind-title">
+        <article class="project-card grind-card" id="grind" aria-labelledby="grind-title">
           <div class="project-meta">
             <span class="project-number"><span class="project-index">03</span> // <time datetime="2026">2026</time> · In progress</span>
             <span class="project-category">Mobile development</span>
@@ -164,10 +164,13 @@
               <img src="assets/grind/sleep.png" alt="" loading="lazy">
             </div>
           </div>
-          <button class="project-link grind-trigger" id="grindTrigger" type="button" aria-haspopup="dialog" aria-controls="grindDialog" hidden>
-            <span>View screenshots &amp; details</span>
-            <span class="project-icon" aria-hidden="true"></span>
-          </button>
+          <div class="project-link grind-actions" id="grindActions" hidden>
+            <button class="grind-trigger" id="grindTrigger" type="button" aria-haspopup="dialog" aria-controls="grindDialog">
+              <span>View screenshots &amp; details</span>
+              <span class="project-icon" aria-hidden="true"></span>
+            </button>
+            <button class="project-icon project-arrow grind-share" id="grindShare" type="button" aria-label="Share Grind"></button>
+          </div>
           <details class="grind-details">
             <summary class="project-link">
               <span class="grind-show">View screenshots &amp; details</span>
@@ -328,9 +331,12 @@
   </dialog>
 
   <dialog class="grind-dialog" id="grindDialog" aria-labelledby="grindDialogTitle" aria-describedby="grindWhy">
-    <button class="dialog-close" id="closeGrindDialog" type="button" aria-label="Close Grind dialog" autofocus>
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
-    </button>
+    <div class="grind-dialog-actions">
+      <button class="dialog-close dialog-share project-arrow" id="grindDialogShare" type="button" aria-label="Share Grind" data-share-title="Grind" data-share-target="grind"></button>
+      <button class="dialog-close" id="closeGrindDialog" type="button" aria-label="Close Grind dialog" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
     <div class="grind-dialog-header">
       <img class="grind-logo grind-logo-dialog" src="assets/grind/logo.jpg" width="1024" height="1024" alt="" loading="lazy">
       <div>

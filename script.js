@@ -206,26 +206,45 @@ gallery.addEventListener('scroll', updateGalleryControls);
 new ResizeObserver(updateGalleryControls).observe(gallery);
 galleryControls.hidden = false;
 
+/* Reuse the same share icon and native share / clipboard fallback across project cards. */
+const shareIconMarkup = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 11 7.4-4.5M8.3 13l7.4 4.5"/></svg>';
+
+async function shareProjectLink(button, title, url) {
+  const shareData = { title, url };
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error?.name !== 'AbortError') throw error;
+    }
+    return;
+  }
+  await navigator.clipboard.writeText(url);
+  button.setAttribute('aria-label', `${title} link copied`);
+}
+
 /* Turn the secondary project icon into a share action instead of another repository link. */
 document.querySelectorAll('.project-arrow').forEach(shareButton => {
-  const projectLink = shareButton.closest('.project-link');
+  shareButton.innerHTML = shareIconMarkup;
+  const projectCard = shareButton.closest('.project-card');
+  const projectTitle = shareButton.dataset.shareTitle || projectCard.querySelector('h3').textContent.trim();
+  const projectLink = shareButton.closest('a.project-link');
+  if (!projectLink) {
+    const targetId = shareButton.dataset.shareTarget || projectCard.id;
+    const shareUrl = `${window.location.origin}${window.location.pathname}#${targetId}`;
+    shareButton.setAttribute('aria-label', `Share ${projectTitle}`);
+    shareButton.addEventListener('click', () => shareProjectLink(shareButton, projectTitle, shareUrl));
+    return;
+  }
   projectLink.querySelector('.project-link-label')?.remove();
   projectLink.querySelector('.project-link-icons').removeAttribute('aria-hidden');
-  const projectTitle = shareButton.closest('.project-card').querySelector('h3').textContent.trim();
-  shareButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 11 7.4-4.5M8.3 13l7.4 4.5"/></svg>';
   shareButton.setAttribute('role', 'button');
   shareButton.setAttribute('tabindex', '0');
   shareButton.setAttribute('aria-label', `Share ${projectTitle}`);
-  const shareProject = async event => {
+  const shareProject = event => {
     event.preventDefault();
     event.stopPropagation();
-    const shareData = { title: projectTitle, url: projectLink.href };
-    if (navigator.share) {
-      await navigator.share(shareData);
-      return;
-    }
-    await navigator.clipboard.writeText(shareData.url);
-    shareButton.setAttribute('aria-label', `${projectTitle} link copied`);
+    return shareProjectLink(shareButton, projectTitle, projectLink.href);
   };
   shareButton.addEventListener('click', shareProject);
   shareButton.addEventListener('keydown', event => {
@@ -255,28 +274,45 @@ function bindDialogBackdropClose(dialog) {
 }
 
 /* Grind modal dialog, keeping the inline details disclosure as a no-JavaScript fallback. */
+const grindCard = document.getElementById('grind');
+const grindActions = document.getElementById('grindActions');
 const grindTrigger = document.getElementById('grindTrigger');
 const grindDetails = document.querySelector('.grind-details');
 const grindContent = document.getElementById('grindContent');
 const grindDialog = document.getElementById('grindDialog');
 
 if (typeof grindDialog.showModal === 'function') {
-  grindDialog.append(grindContent);
-  grindDetails.hidden = true;
-  grindTrigger.hidden = false;
-  grindTrigger.addEventListener('click', () => {
+  const openGrindDialog = () => {
+    if (grindDialog.open) return;
     grindDialog.showModal();
     document.documentElement.classList.add('grind-dialog-open');
     gallery.style.scrollBehavior = 'auto';
     gallery.scrollLeft = 0;
     gallery.style.scrollBehavior = '';
     updateGalleryControls();
-  });
+  };
+
+  const openGrindFromHash = () => {
+    if (window.location.hash !== '#grind') return;
+    grindCard.scrollIntoView({ behavior: 'instant', block: 'start' });
+    scheduleScroll();
+    openGrindDialog();
+  };
+
+  grindDialog.append(grindContent);
+  grindDetails.hidden = true;
+  grindActions.hidden = false;
+  grindTrigger.addEventListener('click', openGrindDialog);
+  window.addEventListener('hashchange', openGrindFromHash);
+  openGrindFromHash();
 }
 
 document.getElementById('closeGrindDialog').addEventListener('click', () => grindDialog.close());
 grindDialog.addEventListener('close', () => {
   document.documentElement.classList.remove('grind-dialog-open');
+  if (window.location.hash === '#grind') {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
   grindTrigger.focus({ preventScroll: true });
 });
 bindDialogBackdropClose(grindDialog);

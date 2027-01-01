@@ -206,7 +206,9 @@ h2 em { color: var(--accent); font: 600 1.12em/1 var(--script); letter-spacing: 
 .grind-preview img { position: absolute; width: min(53%, 220px); left: 3%; top: 6px; border: 1px solid var(--line); border-radius: 13% / 6%; transform: rotate(-6deg); transform-origin: top right; }
 .grind-preview img + img { left: 48%; top: 32px; transform: rotate(7deg); transform-origin: top left; }
 :root[data-theme="light"] .grind-preview img { box-shadow: 0 12px 28px rgb(16 37 57 / 14%); }
-.grind-trigger { width: 100%; border: 0; border-top: 1px solid var(--line); background: transparent; cursor: pointer; color: var(--accent); text-align: right; }
+.grind-actions { gap: 8px; }
+.grind-trigger { display: inline-flex; align-items: center; gap: 16px; padding: 0; border: 0; background: transparent; cursor: pointer; color: var(--accent); font: 500 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .04em; text-align: right; }
+.grind-share { padding: 0; color: var(--ink); }
 .grind-details summary { list-style: none; cursor: pointer; color: var(--accent); }
 .grind-details summary::-webkit-details-marker { display: none; }
 .grind-trigger:hover .project-icon, .grind-details summary:hover .project-icon { background: var(--control-hover); }
@@ -297,8 +299,11 @@ html.contact-dialog-open, html.grind-dialog-open { overflow: hidden; }
 .contact-dialog h2, .grind-dialog h2 { color: var(--accent); font: 700 52px/1.15 var(--script); letter-spacing: -.02em; }
 .dialog-description { margin: 18px 0 26px; color: var(--ink-soft); font-size: 15px; font-weight: 500; line-height: 1.7; }
 .grind-dialog { width: min(1040px, calc(100% - 48px)); max-height: calc(100svh - 48px); padding: 44px 48px; scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
-.grind-dialog .dialog-close { top: 28px; right: 28px; }
-.grind-dialog-header { display: flex; align-items: center; gap: 18px; padding-right: 56px; }
+.grind-dialog-actions { position: absolute; top: 28px; right: 28px; display: flex; align-items: center; gap: 10px; }
+.grind-dialog-actions .dialog-close { position: static; }
+.dialog-share { padding: 0; }
+.dialog-share svg { width: 17px; height: 17px; }
+.grind-dialog-header { display: flex; align-items: center; gap: 18px; padding-right: 112px; }
 .grind-logo-dialog { width: 64px; height: 64px; border-radius: 16px; }
 .grind-dialog .dialog-eyebrow { margin-bottom: 4px; padding-right: 0; }
 .grind-dialog h2 { font-size: 56px; }
@@ -315,7 +320,6 @@ html.contact-dialog-open, html.grind-dialog-open { overflow: hidden; }
   .contact-dialog, .grind-dialog { padding: 28px 22px; }
   .grind-dialog { padding: 30px 22px; }
   .dialog-close { top: 15px; right: 15px; }
-  .grind-dialog .dialog-close { top: 20px; right: 18px; }
   .contact-dialog h2, .grind-dialog h2 { font-size: 45px; }
   .dialog-email-row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 12px; }
   .dialog-email-icon { display: none; }
@@ -390,14 +394,15 @@ html.contact-dialog-open, html.grind-dialog-open { overflow: hidden; }
   .grind-intro { display: block; }
   .grind-logo { width: 48px; height: 48px; border-radius: 12px; }
   .grind-logo-dialog { width: 54px; height: 54px; border-radius: 14px; }
-  .grind-dialog-header { gap: 14px; padding-right: 48px; }
+  .grind-dialog-actions { position: static; justify-content: flex-end; margin-bottom: 14px; }
+  .grind-dialog-header { gap: 14px; padding-right: 0; }
+  .grind-dialog .dialog-eyebrow { font-size: 10px; letter-spacing: .06em; }
   .grind-overview { grid-template-columns: 1fr; gap: 26px; margin: 24px 0 32px; }
   .grind-preview { display: none; }
   .grind-gallery-header { padding-top: 24px; margin-bottom: 18px; }
   .grind-gallery { gap: 20px; padding-bottom: 18px; }
   .grind-gallery figure { flex-basis: min(240px, 76%); }
-  .grind-dialog { width: calc(100% - 32px); max-height: calc(100svh - 32px); padding: 34px 26px; }
-  .grind-dialog .dialog-close { top: 22px; right: 20px; }
+  .grind-dialog { width: calc(100% - 32px); max-height: calc(100svh - 32px); padding: 24px 26px 34px; }
   .project-meta { margin-bottom: 22px; }
   .experience-heading { padding-bottom: 25px; margin-bottom: 34px; }
   .experience-list { padding-left: 24px; gap: 24px; }
