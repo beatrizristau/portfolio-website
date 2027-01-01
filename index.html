@@ -6,22 +6,29 @@
   <meta name="description" content="Beatriz Ristau">
   <meta name="theme-color" content="#090c15">
   <title>Beatriz Ristau</title>
+  <script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch{}</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=grind-23">
-  <script src="script.js?v=grind-17" defer></script>
+  <link rel="stylesheet" href="styles.css?v=theme-24">
+  <script src="script.js?v=theme-18" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="siteHeader">
     <div class="page-shell header-inner">
       <a class="brand" href="#top" aria-label="Beatriz Ristau, home"><span class="brand-monogram">br<span class="brand-dot">.</span></span><span class="brand-caption">SOFTWARE<br>ENGINEER</span></a>
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation" hidden><span></span><span></span></button>
-      <nav class="nav-links" id="navLinks" aria-label="Portfolio sections">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode" hidden>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation" hidden><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks" aria-label="Portfolio sections">
+          <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+        </nav>
+      </div>
     </div>
     <div class="progress-track" aria-hidden="true"><div class="scroll-progress" id="scrollProgress"></div></div>
   </header>

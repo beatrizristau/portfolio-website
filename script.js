@@ -12,6 +12,32 @@ document.documentElement.classList.add('js');
 navToggle.hidden = false;
 document.getElementById('year').textContent = new Date().getFullYear();
 
+/* Theme toggle with localStorage persistence and browser UI theme-color sync. */
+const themeToggle = document.getElementById('themeToggle');
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(theme) {
+  const isLight = theme === 'light';
+  document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+  const label = isLight ? 'Switch to dark mode' : 'Switch to light mode';
+  themeToggle.setAttribute('aria-label', label);
+  themeToggle.setAttribute('title', label);
+  themeToggle.setAttribute('aria-pressed', String(isLight));
+  if (themeColorMeta) themeColorMeta.setAttribute('content', isLight ? '#f6f9fc' : '#090c15');
+}
+
+applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+themeToggle.hidden = false;
+themeToggle.addEventListener('click', () => {
+  const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  applyTheme(nextTheme);
+  try {
+    localStorage.setItem('theme', nextTheme);
+  } catch {
+    /* Ignore storage errors in restricted browsing contexts. */
+  }
+});
+
 /* Close the mobile navigation and optionally return keyboard focus to its button */
 function closeMenu(returnFocus = false) {
   navLinks.classList.remove('is-open');
